@@ -142,8 +142,6 @@ function Viewer({ album, start, onClose }) {
         </button>
       </div>
 
-      <div className="lb-alt">{p.alt.split(' — ')[1] ?? p.alt}</div>
-
       <div className="lb-thumbs" ref={thumbsRef}>
         {a.photos.map((t, k) => (
           <button

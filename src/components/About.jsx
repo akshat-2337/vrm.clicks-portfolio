@@ -23,10 +23,9 @@ export default function About() {
       <div className="wrap about-grid">
         <div className="about-media">
           <Reveal className="about-frame" ref={frameRef}>
-            <motion.img src="/photos/about.jpg" alt="Akshat shooting a live set from the crowd" style={{ y }} />
+            <motion.img src="/photos/about.jpg" alt="Akshat holding a camera rig at sunset, in blocky pixel-art style" style={{ y }} />
             <div className="tag mono">
               <span>Fig. 01</span>
-              <span>On the floor, mid-set</span>
             </div>
           </Reveal>
           <div className="about-sticker" aria-hidden="true">

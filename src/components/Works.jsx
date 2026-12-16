@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
 import BlurText from './rb/BlurText';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Reveal } from './ui';
+import { ArrowLeft, ArrowRight, Reveal } from './ui';
 import { ALBUMS } from '../data';
 
 const INTERVAL = 4800;
@@ -230,73 +229,7 @@ export default function Works({ onOpen, paused }) {
             ))}
           </div>
         </Reveal>
-
-        <Setlist onOpen={onOpen} />
       </div>
     </section>
-  );
-}
-
-function Setlist({ onOpen }) {
-  const [hoverIdx, setHoverIdx] = useState(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 260, damping: 26 });
-  const y = useSpring(my, { stiffness: 260, damping: 26 });
-
-  return (
-    <div
-      className="setlist"
-      onPointerMove={e => {
-        mx.set(e.clientX + 24);
-        my.set(e.clientY - 140);
-      }}
-      onPointerLeave={() => setHoverIdx(null)}
-    >
-      <div className="setlist-head mono">
-        <span>The setlist</span>
-        <span>Tap a show to open the album</span>
-      </div>
-      {ALBUMS.map((a, i) => (
-        <Reveal key={a.slug} delay={i * 70}>
-          <button className="set-row" type="button" onClick={() => onOpen(i, 0)} onPointerEnter={() => setHoverIdx(i)}>
-            <span className="n">{pad(i + 1)}</span>
-            <span className="name">{a.artist}</span>
-            <span className="info mono">
-              {a.photos.length} photos · {a.year} · {a.city}
-            </span>
-            <span className="go">
-              <ArrowUpRight />
-            </span>
-          </button>
-        </Reveal>
-      ))}
-      <AnimatePresence>
-        {hoverIdx !== null && (
-          <motion.div
-            className="set-thumb"
-            style={{ x, y }}
-            initial={{ opacity: 0, scale: 0.7, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 3 }}
-            exit={{ opacity: 0, scale: 0.7, rotate: 8 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                key={hoverIdx}
-                src={ALBUMS[hoverIdx].coverSrc}
-                alt=""
-                style={{ objectPosition: ALBUMS[hoverIdx].coverPosition }}
-                initial={{ opacity: 0, scale: 1.15 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-              />
-            </AnimatePresence>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   );
 }
