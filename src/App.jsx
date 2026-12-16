@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ClickSpark from './components/rb/ClickSpark';
-import Noise from './components/rb/Noise';
 import Intro from './components/Intro';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -42,7 +41,7 @@ export default function App() {
   const close = useCallback(() => setViewer(null), []);
 
   return (
-    <ClickSpark sparkColor="#ff3a46" sparkSize={12} sparkRadius={26} sparkCount={9} duration={480} shape="line" className="click-spark-root">
+    <ClickSpark sparkColor="#ffd60a" sparkSize={12} sparkRadius={26} sparkCount={9} duration={480} shape="line" className="click-spark-root">
       {!introGone && <Intro onReveal={() => setReady(true)} onDone={() => setIntroGone(true)} />}
       <Nav />
       <main>
@@ -56,7 +55,6 @@ export default function App() {
       </main>
       <Footer />
       <Lightbox state={viewer} onClose={close} />
-      <Noise fixed opacity={0.06} blendMode="overlay" fps={18} zIndex={110} />
     </ClickSpark>
   );
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import BlurText from './rb/BlurText';
-import { ArrowLeft, ArrowRight, Reveal } from './ui';
+import { ArrowLeft, ArrowRight } from './ui';
 import { ALBUMS } from '../data';
 
 const INTERVAL = 4800;
@@ -113,16 +112,7 @@ export default function Works({ onOpen, paused }) {
     <section className="section works" id="works">
       <div className="wrap">
         <div className="section-head">
-          <div>
-            <div className="eyebrow mono">
-              02 <span className="sep">/</span> Works
-            </div>
-            <h2 className="h-display h-section">
-              <BlurText tag="span" className="bt-line" text="Selected" animateBy="words" direction="bottom" />
-              <br />
-              <span className="serif">work.</span>
-            </h2>
-          </div>
+          <h2 className="h-display h-section">Selected work</h2>
           <div className="wk-head-right">
             <div className="wk-count" aria-live="polite">
               {pad(current + 1)}
@@ -137,7 +127,7 @@ export default function Works({ onOpen, paused }) {
           </div>
         </div>
 
-        <Reveal>
+        <div>
           <div
             className="wk-view"
             ref={viewRef}
@@ -184,22 +174,14 @@ export default function Works({ onOpen, paused }) {
                       style={{ objectPosition: a.coverPosition }}
                       loading={i === 0 ? 'eager' : 'lazy'}
                     />
-                    <div className="wk-num" aria-hidden="true">
-                      {pad(a.index + 1)}
-                    </div>
                     <span className="wk-badge mono">{a.photos.length} photos</span>
                     <div className="wk-cap">
                       <div>
-                        <div className="meta mono">
-                          <span className="r">● Photography</span>
-                          <span>{a.year}</span>
-                          <span>{a.city}</span>
-                        </div>
                         <h3>{a.artist}</h3>
-                        <div className="where">({a.year}–{a.city})</div>
+                        <div className="where">{a.city}, {a.year}</div>
                       </div>
-                      <span className="btn btn-red" aria-hidden="true">
-                        Open album <ArrowRight />
+                      <span className="btn btn-accent" aria-hidden="true">
+                        Open album
                       </span>
                     </div>
                   </div>
@@ -223,12 +205,12 @@ export default function Works({ onOpen, paused }) {
                   <i key={`${k}-${idx}-${playing}`} />
                 </span>
                 <span className="t mono">
-                  {pad(k + 1)} — {a.artist}
+                  {a.artist}
                 </span>
               </button>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

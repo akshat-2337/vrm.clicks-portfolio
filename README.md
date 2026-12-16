@@ -1,6 +1,6 @@
 # vrm.clicks — portfolio (revamp)
 
-React + Vite rebuild of https://vrmclicks-portfolio.vercel.app/ in a navy / red / black / white palette.
+React + Vite rebuild of https://vrmclicks-portfolio.vercel.app/ in a yellow and black palette.
 
 ```
 npm install
@@ -15,4 +15,4 @@ npm run build    # static site in dist/ — deploy to Vercel as before
 - `src/components/` — page sections (`Hero`, `Tapes`, `About`, `Works` slideshow + setlist, `Archive`, `Tools`, `Contact`, `Footer`, `Lightbox`, `Intro`).
 - `src/components/rb/` — React Bits components, pulled from the official registry (reactbits.dev/r): LightRays, SplitText, BlurText, RotatingText, CircularText, CardSwap, ScrollVelocity, ScrollReveal, CountUp, Masonry, SpotlightCard, StarBorder, GlareHover, ShinyText, DecryptedText, Magnet, ClickSpark, Noise. `BlurText` and `ScrollReveal` gained an optional `tag` prop so they can sit inside headings.
 
-Fonts: Anton (poster display), Instrument Serif (accents), Manrope (body), JetBrains Mono (labels).
+Fonts: Anton (display), Manrope (body), JetBrains Mono (labels).

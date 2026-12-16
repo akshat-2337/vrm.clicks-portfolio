@@ -10,11 +10,11 @@ export default function Footer() {
             Instagram
           </a>
           <a href={`mailto:${CONTACT.email}`}>Email</a>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
       <div className="footer-giant" aria-hidden="true">
-        VRM<span className="dot">.</span>CLICKS
+        VRM.CLICKS
       </div>
     </footer>
   );

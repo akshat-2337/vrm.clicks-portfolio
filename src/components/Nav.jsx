@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import DecryptedText from './rb/DecryptedText';
 import Magnet from './rb/Magnet';
-import { ArrowRight } from './ui';
 import { CONTACT } from '../data';
 
 const LINKS = [
@@ -55,8 +54,7 @@ export default function Nav() {
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`} aria-label="Primary">
         <div className="nav-bar">
           <a className="logo" href="#top" aria-label="vrm.clicks — back to top" onClick={() => setOpen(false)}>
-            VRM<span className="dot">.</span>CLICKS
-            <span className="logo-rec" aria-hidden="true" />
+            VRM.CLICKS
           </a>
           <ul className="nav-links">
             {LINKS.map(l => (
@@ -76,8 +74,8 @@ export default function Nav() {
           </ul>
           <div className="nav-cta">
             <Magnet padding={40} magnetStrength={4}>
-              <a className="btn btn-red" href={`mailto:${CONTACT.email}?subject=Shoot%20enquiry`}>
-                Get in touch <ArrowRight />
+              <a className="btn btn-accent" href={`mailto:${CONTACT.email}?subject=Shoot%20enquiry`}>
+                Get in touch
               </a>
             </Magnet>
           </div>
@@ -114,7 +112,6 @@ export default function Nav() {
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 + i * 0.06 }}
                   >
                     {l.label}
-                    <small>0{i + 1}</small>
                   </motion.a>
                 </li>
               ))}

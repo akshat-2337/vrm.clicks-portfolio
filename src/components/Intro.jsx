@@ -58,7 +58,7 @@ export default function Intro({ onReveal, onDone }) {
       {show && (
         <motion.div key="intro-wrap" exit={{ opacity: 1 }} transition={{ duration: 1.25 }}>
           <motion.div
-            className="intro-red"
+            className="intro-accent"
             initial={{ y: 0 }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
@@ -74,7 +74,6 @@ export default function Intro({ onReveal, onDone }) {
               {LETTERS.map((l, i) => (
                 <motion.span
                   key={i}
-                  className={l === '.' ? 'dot' : ''}
                   initial={{ y: '110%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.8, ease: EASE, delay: 0.1 + i * 0.045 }}
@@ -83,7 +82,7 @@ export default function Intro({ onReveal, onDone }) {
                 </motion.span>
               ))}
             </div>
-            <div className="intro-meta mono">Photography · Videography · Editing</div>
+            <div className="intro-meta mono">Photography, videography, editing</div>
             <div className="intro-count">{String(count).padStart(3, '0')}</div>
             <div className="intro-bar" style={{ width: `${count}%` }} />
           </motion.div>

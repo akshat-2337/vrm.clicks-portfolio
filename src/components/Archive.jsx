@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import Masonry from './rb/Masonry';
-import BlurText from './rb/BlurText';
 import { useMediaQuery } from './ui';
 import { ALBUMS, ALL_PHOTOS } from '../data';
 
@@ -29,17 +28,8 @@ export default function Archive({ onOpen }) {
     <section className="section archive" id="archive">
       <div className="wrap">
         <div className="section-head">
-          <div>
-            <div className="eyebrow mono">
-              03 <span className="sep">/</span> Archive
-            </div>
-            <h2 className="h-display h-section">
-              <BlurText tag="span" className="bt-line" text="Every" animateBy="words" direction="bottom" />
-              <br />
-              <span className="serif">frame.</span>
-            </h2>
-          </div>
-          <p>All {ALL_PHOTOS.length} photographs from the five sets, in one wall. Click any frame to view it full-size.</p>
+          <h2 className="h-display h-section">The archive</h2>
+          <p>All {ALL_PHOTOS.length} photographs from {ALBUMS.length} shows on one wall. Click any frame to view it full-size.</p>
         </div>
 
         <div className="chips" role="group" aria-label="Filter photos by show">
@@ -57,11 +47,10 @@ export default function Archive({ onOpen }) {
           items={items}
           columns={narrow ? 2 : mid ? 3 : 4}
           gap={narrow ? 8 : 14}
-          radius={16}
-          animateFrom="bottom"
-          stagger={0.04}
-          blurToFocus
-          revealOnScroll
+          radius={4}
+          animateFrom="none"
+          blurToFocus={false}
+          revealOnScroll={false}
           hoverEffect="zoom"
           captions="hover"
           parallax={0.06}

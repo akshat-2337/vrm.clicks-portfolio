@@ -83,7 +83,6 @@ function Viewer({ album, start, onClose }) {
     >
       <div className="lb-bar">
         <div className="lb-title">
-          <small className="mono">● Photography</small>
           <b>{a.title}</b>
         </div>
         <div className="lb-right">
