@@ -39,7 +39,7 @@ export default function Archive({ onOpen }) {
               <span className="serif">frame.</span>
             </h2>
           </div>
-          <p>All {ALL_PHOTOS.length} photographs from the four sets, in one wall. Click any frame to view it full-size.</p>
+          <p>All {ALL_PHOTOS.length} photographs from the five sets, in one wall. Click any frame to view it full-size.</p>
         </div>
 
         <div className="chips" role="group" aria-label="Filter photos by show">

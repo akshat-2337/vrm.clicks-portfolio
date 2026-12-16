@@ -1,7 +1,7 @@
 import albumsRaw from './albums.json';
 import toolsRaw from './tools.json';
 
-/* Albums — the original four sets, photos untouched. */
+/* Albums — the original sets plus newer additions. */
 export const ALBUMS = albumsRaw.map((a, i) => ({
   ...a,
   index: i,
