@@ -11,7 +11,7 @@ export default function About() {
       <div className="wrap about-grid">
         <div className="about-media">
           <div className="about-frame" ref={frameRef}>
-            <motion.img src="/photos/about.jpg" alt="Akshat holding a camera rig at sunset, in blocky pixel-art style" style={{ y }} />
+            <motion.img src="/photos/about.jpg" alt="Akshat holding a camera up to the mirror" style={{ y }} />
           </div>
           <div className="about-sticker" aria-hidden="true">
             Kolkata to Bangalore
