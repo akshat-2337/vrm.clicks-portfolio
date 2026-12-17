@@ -1808,9 +1808,11 @@ button {
 }
 
 .film-play {
-  position: relative;
-  width: 84px;
-  height: 84px;
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--ink);
@@ -1824,15 +1826,15 @@ button {
 }
 
 .film-play svg {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   margin-left: 4px;
 }
 
 .film-tile-label {
   position: absolute;
   left: 18px;
-  bottom: 16px;
+  bottom: 38px;
   color: var(--white);
 }
 
