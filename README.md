@@ -16,3 +16,13 @@ npm run build    # static site in dist/ — deploy to Vercel as before
 - `src/components/rb/` — React Bits components, pulled from the official registry (reactbits.dev/r): LightRays, SplitText, BlurText, RotatingText, CircularText, CardSwap, ScrollVelocity, ScrollReveal, CountUp, Masonry, SpotlightCard, StarBorder, GlareHover, ShinyText, DecryptedText, Magnet, ClickSpark, Noise. `BlurText` and `ScrollReveal` gained an optional `tag` prop so they can sit inside headings.
 
 Fonts: Anton (display), Manrope (body), JetBrains Mono (labels).
+
+## Adding a video
+
+Add an entry to `src/videos.json`. It shows up in the Films section, in the order listed:
+
+```json
+{ "title": "PCB Trailer 2026-27", "url": "https://www.instagram.com/p/DdWbixGPpNQ/" }
+```
+
+`url` can be an Instagram post or reel, a YouTube link (watch, youtu.be or shorts), a Vimeo link, or a video file you put in `public/videos/` (for example `"/videos/my-film.mp4"`, with an optional `"poster": "/videos/my-film.jpg"`).

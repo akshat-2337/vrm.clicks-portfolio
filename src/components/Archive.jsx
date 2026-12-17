@@ -1,16 +1,31 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Masonry from './rb/Masonry';
 import { useMediaQuery } from './ui';
 import { ALBUMS, ALL_PHOTOS } from '../data';
 
+// Fisher-Yates shuffle, so the wall comes up in a new order on every visit.
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export default function Archive({ onOpen }) {
   const [filter, setFilter] = useState('all');
+  const [expanded, setExpanded] = useState(false);
+  const [photos] = useState(() => shuffle(ALL_PHOTOS));
+  const sectionRef = useRef(null);
   const narrow = useMediaQuery('(max-width: 640px)');
   const mid = useMediaQuery('(max-width: 1100px)');
+  const columns = narrow ? 2 : mid ? 3 : 4;
+  const collapsedCount = columns * 3;
 
-  const items = useMemo(
+  const all = useMemo(
     () =>
-      ALL_PHOTOS.filter(p => filter === 'all' || p.album === filter).map(p => ({
+      photos.filter(p => filter === 'all' || p.album === filter).map(p => ({
         id: p.src,
         img: p.src,
         width: p.w,
@@ -21,11 +36,23 @@ export default function Archive({ onOpen }) {
         album: p.album,
         k: p.k
       })),
-    [filter]
+    [photos, filter]
   );
+  const canCollapse = all.length > collapsedCount;
+  const items = expanded || !canCollapse ? all : all.slice(0, collapsedCount);
+
+  const toggle = () => {
+    if (expanded) {
+      setExpanded(false);
+      // bring the wall's top back into view so the reader isn't left far below it
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setExpanded(true);
+    }
+  };
 
   return (
-    <section className="section archive" id="archive">
+    <section className="section archive" id="archive" ref={sectionRef}>
       <div className="wrap">
         <div className="section-head">
           <h2 className="h-display h-section">The archive</h2>
@@ -45,7 +72,7 @@ export default function Archive({ onOpen }) {
 
         <Masonry
           items={items}
-          columns={narrow ? 2 : mid ? 3 : 4}
+          columns={columns}
           gap={narrow ? 8 : 14}
           radius={4}
           animateFrom="none"
@@ -61,6 +88,14 @@ export default function Archive({ onOpen }) {
             onOpen(item.album, item.k);
           }}
         />
+
+        {canCollapse && (
+          <div className={`archive-more ${expanded ? '' : 'collapsed'}`}>
+            <button className="btn btn-ghost" type="button" aria-expanded={expanded} onClick={toggle}>
+              {expanded ? 'See less' : `See more (${all.length - collapsedCount})`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import albumsRaw from './albums.json';
 import toolsRaw from './tools.json';
+import videosRaw from './videos.json';
 
 /* Albums — the original sets plus newer additions. */
 export const ALBUMS = albumsRaw.map((a, i) => ({
@@ -16,6 +17,9 @@ export const ALBUMS = albumsRaw.map((a, i) => ({
 export const ALL_PHOTOS = ALBUMS.flatMap(a => a.photos);
 
 export const TOTAL_PHOTOS = ALL_PHOTOS.length;
+
+/* Films: add a { "title", "url" } entry to src/videos.json to put a new video on the site. */
+export const VIDEOS = videosRaw.filter(v => v && v.url);
 
 export const TOOLS = toolsRaw.tools.filter(t => t.name !== 'Canva').map(t => ({
   ...t,
