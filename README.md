@@ -25,4 +25,4 @@ Add an entry to `src/videos.json`. It shows up in the Films section, in the orde
 { "title": "PCB Trailer 2026-27", "url": "https://www.instagram.com/p/DdWbixGPpNQ/" }
 ```
 
-`url` can be an Instagram post or reel, a YouTube link (watch, youtu.be or shorts), a Vimeo link, or a video file you put in `public/videos/` (for example `"/videos/my-film.mp4"`, with an optional `"poster": "/videos/my-film.jpg"`).
+Instagram links show as a cover tile that opens the post on Instagram, because Instagram blocks most videos from playing on other sites; add `"poster": "/videos/cover.jpg"` for a cover image. `url` can be an Instagram post or reel, a YouTube link (watch, youtu.be or shorts), a Vimeo link, or a video file you put in `public/videos/` (for example `"/videos/my-film.mp4"`, with an optional `"poster": "/videos/my-film.jpg"`).

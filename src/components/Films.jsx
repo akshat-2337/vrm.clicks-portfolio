@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { VIDEOS } from '../data';
 
 /* Films: every entry in src/videos.json becomes one item here.
@@ -16,44 +15,26 @@ function parse(url) {
   return { kind: 'link', href: url };
 }
 
-let igScript;
-function loadInstagram() {
-  if (window.instgrm) return Promise.resolve(window.instgrm);
-  if (!igScript) {
-    igScript = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://www.instagram.com/embed.js';
-      s.async = true;
-      s.onload = () => resolve(window.instgrm);
-      s.onerror = reject;
-      document.body.appendChild(s);
-    });
-  }
-  return igScript;
-}
-
-function InstagramEmbed({ permalink, title }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    // Instagram's script swaps this markup for a self-sizing iframe, so React doesn't own it.
-    const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-    el.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${esc(permalink)}" data-instgrm-version="14"><a href="${esc(permalink)}" target="_blank" rel="noopener noreferrer">Watch ${esc(title)} on Instagram</a></blockquote>`;
-    let alive = true;
-    loadInstagram()
-      .then(ig => alive && ig?.Embeds.process())
-      .catch(() => {});
-    return () => {
-      alive = false;
-      el.innerHTML = '';
-    };
-  }, [permalink, title]);
-  return <div className="film-ig" ref={ref} />;
+/* Instagram won't play most posts inside other sites, so its embed shows a
+   "View more on Instagram" box. Instead, show a cover tile that opens the post.
+   Add "poster": "/videos/cover.jpg" to the entry in videos.json for a cover image. */
+function InstagramTile({ permalink, title, poster }) {
+  return (
+    <a className="film-tile" href={permalink} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${title} on Instagram`}>
+      {poster && <img src={poster} alt="" loading="lazy" />}
+      <span className="film-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+        </svg>
+      </span>
+      <span className="film-tile-label mono">Watch on Instagram</span>
+    </a>
+  );
 }
 
 function Player({ video }) {
   const p = parse(video.url);
-  if (p.kind === 'instagram') return <InstagramEmbed permalink={p.permalink} title={video.title} />;
+  if (p.kind === 'instagram') return <InstagramTile permalink={p.permalink} title={video.title} poster={video.poster} />;
   if (p.kind === 'frame')
     return (
       <div className={`film-frame ${p.vertical ? 'vertical' : ''}`}>
