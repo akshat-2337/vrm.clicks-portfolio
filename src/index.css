@@ -1907,3 +1907,18 @@ button {
     font-size: 2.6rem;
   }
 }
+
+/* Dark fade at the bottom so the label stays readable on bright covers. */
+.film-tile::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  pointer-events: none;
+}
+
+.film-play,
+.film-tile-label {
+  z-index: 1;
+}
