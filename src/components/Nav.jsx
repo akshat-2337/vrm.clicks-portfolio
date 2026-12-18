@@ -9,6 +9,7 @@ const LINKS = [
   { id: 'works', label: 'Works' },
   { id: 'archive', label: 'Archive' },
   { id: 'films', label: 'Films' },
+  { id: 'experience', label: 'Experience' },
   { id: 'tools', label: 'Kit' },
   { id: 'contact', label: 'Contact' }
 ];

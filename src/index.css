@@ -1211,7 +1211,7 @@ button {
    Tools
    ========================================================================== */
 .tools {
-  background: var(--black-950);
+  background: var(--ink);
 }
 
 .tools-list {
@@ -1921,4 +1921,334 @@ button {
 .film-play,
 .film-tile-label {
   z-index: 1;
+}
+
+/* ==========================================================================
+   Experience timeline
+   ========================================================================== */
+.experience {
+  background: var(--black-950);
+}
+
+.xp {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+/* Sticky year that rolls as the timeline scrolls past. */
+.xp-sticky {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.xp-aside-label,
+.xp-count {
+  color: var(--mut);
+}
+
+.xp-count-now {
+  color: var(--accent);
+}
+
+.xp-year-num {
+  display: flex;
+  font-family: var(--f-display);
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-digit {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.xp-digit > span {
+  display: inline-block;
+}
+
+.xp-aside-role {
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--white);
+  max-width: 16ch;
+}
+
+/* ---------- list + rail ---------- */
+.xp-list {
+  --rail-x: 11px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.xp-rail {
+  position: absolute;
+  left: var(--rail-x);
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.xp-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--accent-hot), var(--accent) 60%, var(--accent-deep));
+  transform-origin: top;
+  box-shadow: 0 0 14px rgba(255, 214, 10, 0.45);
+}
+
+.xp-rail-head {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent-hot);
+  box-shadow:
+    0 0 0 4px rgba(255, 214, 10, 0.18),
+    0 0 22px 4px rgba(255, 214, 10, 0.55);
+}
+
+.xp-item {
+  position: relative;
+  padding-left: calc(var(--rail-x) * 2 + clamp(20px, 3vw, 36px));
+}
+
+.xp-node {
+  position: absolute;
+  left: var(--rail-x);
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--black-500);
+  background: var(--black-950);
+  transform: translate(-50%, 0) rotate(45deg) scale(0.85);
+  border-radius: 3px;
+  transition:
+    background 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    transform 0.6s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+
+.xp-item.is-past .xp-node,
+.xp-item.is-active .xp-node {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.xp-item.is-active .xp-node {
+  transform: translate(-50%, 0) rotate(225deg) scale(1.15);
+  box-shadow: 0 0 0 6px rgba(255, 214, 10, 0.16);
+}
+
+.xp-item.is-active .xp-node::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  animation: xp-ping 1.8s var(--ease) infinite;
+}
+
+@keyframes xp-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* ---------- card ---------- */
+.xp-card {
+  position: relative;
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  overflow: hidden;
+  transition:
+    border-color 0.45s var(--ease),
+    background 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+/* Accent bar that wipes down the card's edge. */
+.xp-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.xp-card:hover,
+.xp-item.is-active .xp-card {
+  border-color: var(--line-2);
+  background: linear-gradient(160deg, rgba(255, 214, 10, 0.06), rgba(255, 255, 255, 0.01));
+}
+
+.xp-card:hover {
+  transform: translateX(6px);
+}
+
+.xp-card:hover::before,
+.xp-item.is-active .xp-card::before {
+  transform: scaleY(1);
+}
+
+.xp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.xp-date {
+  color: var(--accent);
+}
+
+.xp-dur {
+  color: var(--mut);
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  font-size: 0.64rem;
+}
+
+.xp-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.xp-rec i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: xp-blink 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes xp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.xp-role {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1;
+  margin: 0;
+  transition: color 0.4s var(--ease);
+}
+
+.xp-card:hover .xp-role {
+  color: var(--accent);
+}
+
+.xp-org {
+  margin: 8px 0 0;
+  color: var(--white);
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.xp-points {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.xp-points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--mut);
+  font-size: 0.97rem;
+}
+
+.xp-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .xp {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .xp-list {
+    --rail-x: 7px;
+  }
+
+  .xp-item {
+    padding-left: 30px;
+  }
+
+  .xp-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-item.is-active .xp-node::after,
+  .xp-rec i {
+    animation: none;
+  }
+
+  .xp-node,
+  .xp-card,
+  .xp-card::before {
+    transition: none;
+  }
 }

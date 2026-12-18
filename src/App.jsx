@@ -10,6 +10,7 @@ import Works from './components/Works';
 import Archive from './components/Archive';
 import Films from './components/Films';
 import Stats from './components/Stats';
+import Experience from './components/Experience';
 import Tools from './components/Tools';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -54,6 +55,7 @@ export default function App() {
         <Archive onOpen={open} />
         <Films />
         <Stats />
+        <Experience />
         <Tools />
         <Contact />
       </main>
