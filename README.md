@@ -26,3 +26,7 @@ Add an entry to `src/videos.json`. It shows up in the Films section, in the orde
 ```
 
 Instagram links show as a cover tile that opens the post on Instagram, because Instagram blocks most videos from playing on other sites; add `"poster": "/videos/cover.jpg"` for a cover image. `url` can be an Instagram post or reel, a YouTube link (watch, youtu.be or shorts), a Vimeo link, or a video file you put in `public/videos/` (for example `"/videos/my-film.mp4"`, with an optional `"poster": "/videos/my-film.jpg"`).
+
+## Updating the Instagram numbers
+
+The "By the numbers" section reads `src/stats.json`. It shows Views, Likes and Followers. Update each `value` from the Instagram profile or Insights; an entry with `"value": null` stays hidden. On scroll, the digits roll through random values and settle on the real number.

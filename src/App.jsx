@@ -9,6 +9,7 @@ import About from './components/About';
 import Works from './components/Works';
 import Archive from './components/Archive';
 import Films from './components/Films';
+import Stats from './components/Stats';
 import Tools from './components/Tools';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -52,6 +53,7 @@ export default function App() {
         <Works onOpen={open} paused={!!viewer} />
         <Archive onOpen={open} />
         <Films />
+        <Stats />
         <Tools />
         <Contact />
       </main>
