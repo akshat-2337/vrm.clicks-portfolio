@@ -19,7 +19,7 @@ export default function About() {
         </div>
 
         <div className="about-copy">
-          <h2 className="h-display h-section">Behind the lens</h2>
+          <h1 className="h-display h-section">Behind the lens</h1>
 
           <p className="about-intro">
             Hi, I’m Akshat, a 19-year-old photographer, videographer and video editor. Originally from Kolkata, I now live in

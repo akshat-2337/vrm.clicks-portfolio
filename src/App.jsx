@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ClickSpark from './components/rb/ClickSpark';
 import Intro from './components/Intro';
 import Nav from './components/Nav';
-import Hero from './components/Hero';
 import Tapes from './components/Tapes';
 import About from './components/About';
 import Works from './components/Works';
@@ -19,7 +18,6 @@ import { usePrefersReducedMotion } from './components/ui';
 
 export default function App() {
   const reduced = usePrefersReducedMotion();
-  const [ready, setReady] = useState(reduced);
   const [introGone, setIntroGone] = useState(reduced);
   const [viewer, setViewer] = useState(null);
 
@@ -45,12 +43,11 @@ export default function App() {
 
   return (
     <ClickSpark sparkColor="#ffd60a" sparkSize={12} sparkRadius={26} sparkCount={9} duration={480} shape="line" className="click-spark-root">
-      {!introGone && <Intro onReveal={() => setReady(true)} onDone={() => setIntroGone(true)} />}
+      {!introGone && <Intro onDone={() => setIntroGone(true)} />}
       <Nav />
       <main>
-        <Hero ready={ready} onOpen={open} />
-        <Tapes />
         <About />
+        <Tapes />
         <Works onOpen={open} paused={!!viewer} />
         <Archive onOpen={open} />
         <Films />
